@@ -1,42 +1,35 @@
 /*Write program to Display Prime
 Numbers Between Intervals Using functions */
 
+ 
 #include <stdio.h>
+
+int isPrime(int n)
+{
+    if(n < 2)
+        return 0;
+
+    for(int i = 2; i <= n / 2; i++)
+    {
+        if(n % i == 0)
+            return 0;
+    }
+
+    return 1;
+}
 
 int main()
 {
-    int i;
+    int start, end;
 
-    printf("Using break:\n");
+    scanf("%d %d", &start, &end);
 
-    for(i = 1; i <= 10; i++)
+    for(int i = start; i <= end; i++)
     {
-        if(i == 5)
-            break;
-
-        printf("%d ", i);
-    }
-
-    printf("\nUsing continue:\n");
-
-    for(i = 1; i <= 5; i++)
-    {
-        if(i == 3)
-            continue;
-
-        printf("%d ", i);
-    }
-
-    printf("\nUsing goto:\n");
-
-    i = 1;
-
-    start:
-    if(i <= 5)
-    {
-        printf("%d ", i);
-        i++;
-        goto start;
+        if(isPrime(i))
+        {
+            printf("%d ", i);
+        }
     }
 
     return 0;
