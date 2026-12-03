@@ -1,0 +1,27 @@
+/*Create a program to check a number is
+Armstrong or not using for loop.*/
+
+#include <stdio.h>
+
+int main()
+{
+    int n, original, digit, sum = 0;
+
+    scanf("%d", &n);
+
+    original = n;
+
+    while(n > 0)
+    {
+        digit = n % 10;
+        sum = sum + digit * digit * digit;
+        n = n / 10;
+    }
+
+    if(sum == original)
+        printf("Armstrong Number");
+    else
+        printf("Not Armstrong Number");
+
+    return 0;
+}
